@@ -1,0 +1,7 @@
+# ==============================================================================
+# settings.gradle.template - Template for project settings
+# ==============================================================================
+
+rootProject.name = '${projectName}'
+
+${moduleIncludes}

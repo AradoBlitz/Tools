@@ -1,0 +1,22 @@
+# Data folders
+data/
+data/input/
+data/output/
+data/temp/
+data/logs/
+
+# Logs
+*.log
+logs/
+
+# Temporary
+temp/
+tmp/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

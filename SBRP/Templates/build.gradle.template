@@ -1,0 +1,38 @@
+# ==============================================================================
+# build.gradle.template - Template for root project
+# ==============================================================================
+
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '${dependencyManagementVersion}' apply false
+}
+
+allprojects {
+    group = '${projectGroup}'
+    version = '${projectVersion}'
+    
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+    
+    java {
+        sourceCompatibility = '${javaVersion}'
+        targetCompatibility = '${javaVersion}'
+    }
+    
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+    
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
+    }
+}
